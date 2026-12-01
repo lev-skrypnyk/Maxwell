@@ -248,7 +248,7 @@ public class Game1 : Game
         textbox_FOV = new(pixel, new(window_transform.local_position.X + (padding*2), 350), 70, 25, true, Color.White, ui_font, axis_icon_x, 0.0f);
 
         transform_position = new TransformationType(textbox_position_x, textbox_position_y, textbox_position_z, "Position", ui_font, 0.0f);
-        transform_scale = new TransformationType(textbox_scale_x, textbox_scale_y, textbox_scale_z, "Scale", ui_font, 50.0f);
+        transform_scale = new TransformationType(textbox_scale_x, textbox_scale_y, textbox_scale_z, "Scale", ui_font, 0.0f);
         //create new textboxes variables to fix scale and rotation textboxes problem
         
         entries_hierarchy.AddEntry(cube);
@@ -271,13 +271,17 @@ public class Game1 : Game
         mouseState = Mouse.GetState();
 
         cube.objectPosition = new Vector3(transform_position.x_axis_textbox.value, transform_position.y_axis_textbox.value, transform_position.z_axis_textbox.value);
+        cube.ChangeScale(transform_scale.x_axis_textbox.value, transform_scale.y_axis_textbox.value, transform_scale.z_axis_textbox.value);
 
         button_view.Update();
         button_select.Update();
         button_add.Update();
 
         textbox_FOV.Update();
+
         transform_position.Update();
+        transform_scale.Update();
+
         transform_scale.Update();
 
 

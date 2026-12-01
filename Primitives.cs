@@ -41,7 +41,7 @@ public class SceneObject
         rotation.Z = object_rot.Z;
     }
 
-    public void ChangeScale(Vector3 object_scl)
+    public void SetScale(Vector3 object_scl)
     {
         scale.X = object_scl.X;
         scale.Y = object_scl.Y;
@@ -65,6 +65,7 @@ public class Cube : SceneObject
     public VertexPositionColor[] _vertices;
     public short[] _indices;
     public Vector3 objectPosition = new Vector3(0,0,0);
+    public float objectScale = 0.0f;
 
     public Cube(Color obj_color)
     {
@@ -100,6 +101,21 @@ public class Cube : SceneObject
     public void ChangePosition(Vector3 new_position)
     {
         objectPosition = new_position;
+    }
+
+    public void ChangeScale(float x_scale_factor, float y_scale_factor, float z_scale_factor)
+    {
+        /*
+        for(int i = 0; i < _vertices.Length; i++)
+        {
+            VertexPositionColor vertex = _vertices[i];
+            vertex.Position.X += x_scale_factor;
+            vertex.Position.Y += y_scale_factor;
+            vertex.Position.Z += z_scale_factor;
+            _vertices[i] = vertex;
+        }
+        */
+        
     }
 
     public override void ChangeColor(Color new_color)
