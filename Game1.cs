@@ -132,13 +132,18 @@ public class Game1 : Game
         wireframeState = new RasterizerState
         {
             FillMode = FillMode.WireFrame,
-            CullMode = CullMode.None
+            CullMode = CullMode.None,
+
+            DepthBias = -0.0005f,
+            SlopeScaleDepthBias = -1f
+
         };
 
         normalState = new RasterizerState
         {
-            FillMode = FillMode.Solid,
-            CullMode = CullMode.CullCounterClockwiseFace
+            //FillMode = FillMode.Solid,
+            //CullMode = CullMode.CullCounterClockwiseFace
+            CullMode = CullMode.None
         };
 
         is_wireframe_enabled = false;
@@ -216,15 +221,15 @@ public class Game1 : Game
         //0.825
 
         //"D:/code/monogame/Maxwell/Content/ui_view.png"
-        button_view = new(Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_view.png"), new(70, 5), 46, 26, true); //559x319 D:/code/monogame/Maxwell/Content/ui_view.png
-        button_select = new(Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_select.png"), new(120, 5), 57, 26, true); //687x319 D:/code/monogame/Maxwell/Content/ui_select.png
-        button_add = new(Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_add.png"), new(182, 5), 41, 26, true); //495x319 D:/code/monogame/Maxwell/Content/ui_add.png
+        button_view = new(Content.Load<Texture2D>("ui_view"), new(70, 5), 46, 26, true); //559x319 D:/code/monogame/Maxwell/Content/ui_view.png
+        button_select = new(Content.Load<Texture2D>("ui_select"), new(120, 5), 57, 26, true); //687x319 D:/code/monogame/Maxwell/Content/ui_select.png
+        button_add = new(Content.Load<Texture2D>("ui_add"), new(182, 5), 41, 26, true); //495x319 D:/code/monogame/Maxwell/Content/ui_add.png
 
-        object_icon = Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/3d_object_icon.png"); //D:/code/monogame/Maxwell/Content/3d_object_icon.png
+        object_icon = Content.Load<Texture2D>("3d_object_icon"); //D:/code/monogame/Maxwell/Content/3d_object_icon.png
 
-        axis_icon_x = Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/x_icon.png"); //D:/code/monogame/Maxwell/Content/x_icon.png
-        axis_icon_y = Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/y_icon.png");
-        axis_icon_z = Content.Load<Texture2D>("C:/Users/lev/Documents/GitHub/Maxwell/Content/z_icon.png");
+        axis_icon_x = Content.Load<Texture2D>("x_icon"); //D:/code/monogame/Maxwell/Content/x_icon.png
+        axis_icon_y = Content.Load<Texture2D>("y_icon");
+        axis_icon_z = Content.Load<Texture2D>("z_icon");
 
         //C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_view.png
         //D:/code/monogame/Maxwell/Content/ui_add.png
@@ -316,9 +321,12 @@ public class Game1 : Game
         GraphicsDevice.Clear(bg_color);
 
         GraphicsDevice.DepthStencilState = DepthStencilState.Default; //fixes problem where axis-lines get seen through the cube because of _spriteBatch.Begin and _spriteBatch.End.        
-        GraphicsDevice.RasterizerState = is_wireframe_enabled ? wireframeState : normalState;
-
+        GraphicsDevice.RasterizerState = normalState;
+        //GraphicsDevice.RasterizerState = is_wireframe_enabled ? wireframeState : normalState;
+        _effect.VertexColorEnabled = true;
+        _effect.DiffuseColor = Vector3.One;
         _effect.World = Matrix.Identity;
+
         foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
         {
             pass.Apply();
@@ -328,36 +336,35 @@ public class Game1 : Game
 
         _effect.World = Matrix.CreateTranslation(cube.objectPosition);
 
-        foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
+        GraphicsDevice.RasterizerState = normalState;
+        _effect.VertexColorEnabled = true;
+        _effect.DiffuseColor = Vector3.One;
+        DrawPrimitive();
+        
+        GraphicsDevice.RasterizerState = wireframeState;
+        _effect.VertexColorEnabled = false;
+        _effect.DiffuseColor = new Vector3(0.1f);
+        DrawPrimitive();
+
+        void DrawPrimitive()
         {
-            pass.Apply();
+            foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
+            {
+                pass.Apply();
 
-            GraphicsDevice.DrawUserIndexedPrimitives
-            (
-                PrimitiveType.TriangleList,
-                cube._vertices,
-                0,
-                cube._vertices.Length,
-                cube._indices,
-                0,
-                cube._indices.Length / 3
-            );
-
-            /*
-            GraphicsDevice.DrawUserIndexedPrimitives
-            (
-                PrimitiveType.TriangleList,
-                cube.geometry.ToArray(),
-                0,
-                cube.geometry.Count,
-                cube.indices.ToArray(),
-                0,
-                cube.indices.Count / 3
-            );
-            */
-
-            
+                GraphicsDevice.DrawUserIndexedPrimitives
+                (
+                    PrimitiveType.TriangleList,
+                    cube._vertices,
+                    0,
+                    cube._vertices.Length,
+                    cube._indices,
+                    0,
+                    cube._indices.Length / 3
+                );   
+            }
         }
+        
 
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
         
