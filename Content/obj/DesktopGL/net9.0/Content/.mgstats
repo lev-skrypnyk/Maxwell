@@ -1,10 +1,10 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"D:/code/monogame/Maxwell/Content/3d_object_icon.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/3d_object_icon.xnb","TextureProcessor","Texture2DContent",7804,1048661,0.1219593
-"D:/code/monogame/Maxwell/Content/ui_add_cube.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/ui_add_cube.xnb","TextureProcessor","Texture2DContent",19200,1236529,0.0241399
-"D:/code/monogame/Maxwell/Content/ui_add_object.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/ui_add_object.xnb","TextureProcessor","Texture2DContent",22979,1520565,0.034731
-"D:/code/monogame/Maxwell/Content/ui_add.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/ui_add.xnb","TextureProcessor","Texture2DContent",9243,631705,0.010029
-"D:/code/monogame/Maxwell/Content/ui_select.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/ui_select.xnb","TextureProcessor","Texture2DContent",14149,876697,0.0130934
-"D:/code/monogame/Maxwell/Content/ui_view.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/ui_view.xnb","TextureProcessor","Texture2DContent",10973,713369,0.0206744
-"D:/code/monogame/Maxwell/Content/x_icon.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/x_icon.xnb","TextureProcessor","Texture2DContent",629,5885,0.0010179
-"D:/code/monogame/Maxwell/Content/y_icon.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/y_icon.xnb","TextureProcessor","Texture2DContent",488,5885,0.0023984
-"D:/code/monogame/Maxwell/Content/z_icon.png","D:/code/monogame/Maxwell/Content/bin/DesktopGL/Content/z_icon.xnb","TextureProcessor","Texture2DContent",488,5885,0.0017728
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/3d_object_icon.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/3d_object_icon.xnb","TextureProcessor","Texture2DContent",7804,1048661,0.1808606
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_add_cube.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/ui_add_cube.xnb","TextureProcessor","Texture2DContent",19200,1236529,0.0364124
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_add_object.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/ui_add_object.xnb","TextureProcessor","Texture2DContent",22979,1520565,0.0432106
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_add.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/ui_add.xnb","TextureProcessor","Texture2DContent",9243,631705,0.0212827
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_select.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/ui_select.xnb","TextureProcessor","Texture2DContent",14149,876697,0.031489
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/ui_view.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/ui_view.xnb","TextureProcessor","Texture2DContent",10973,713369,0.0271185
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/x_icon.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/x_icon.xnb","TextureProcessor","Texture2DContent",629,5885,0.0106079
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/y_icon.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/y_icon.xnb","TextureProcessor","Texture2DContent",488,5885,0.0081997
+"C:/Users/lev/Documents/GitHub/Maxwell/Content/z_icon.png","C:/Users/lev/Documents/GitHub/Maxwell/Content/bin/DesktopGL/Content/z_icon.xnb","TextureProcessor","Texture2DContent",488,5885,0.0067091

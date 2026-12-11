@@ -25,6 +25,7 @@ public class Camera
     private float mouseSensitivity = 0.35f;
     private float radius = 6.0f;
     int mouse_scroll_delta;
+    private float distnace = 0.0f;
     //radius = Vector3.Distance(cameraTarget, cameraPosition);
 
     private float theta = 0;
@@ -35,11 +36,13 @@ public class Camera
 
     public Camera(){}
 
-    public void Update(MouseState mouseState, int mouseX, int mouseY)
+    public void Update(MouseState mouseState, int mouseX, int mouseY, float radius)
     {
         this.mouseState = mouseState;
         this.mouseX = mouseX;
         this.mouseY = mouseY;
+
+        this.radius = radius; 
     }
 
     public Vector3 Orbiting(Vector3 cameraPosition)
@@ -80,19 +83,21 @@ public class Camera
     {
         mouse_scroll_delta = mouseState.ScrollWheelValue - previousMouseState.ScrollWheelValue;
 
+
         if(mouse_scroll_delta < 0)
         {
             //FOV += 5f; 
-            cameraPosition.X += 0.5f;
-            cameraPosition.Y += 0.5f;
-            cameraPosition.Z += 0.5f;
+            cameraPosition.X += radius / 25;
+            cameraPosition.Y += radius / 25;
+            cameraPosition.Z += radius / 25;
             return new Vector3(cameraPosition.X, cameraPosition.Y, cameraPosition.Z);
         }
         else if(mouse_scroll_delta > 0)
         {
-            cameraPosition.X -= 0.5f;
-            cameraPosition.Y -= 0.5f;
-            cameraPosition.Z -= 0.5f;
+            //cameraPosition.X -= 0.5f;
+            cameraPosition.X -= radius / 25;
+            cameraPosition.Y -= radius / 25;
+            cameraPosition.Z -= radius / 25;
             return new Vector3(cameraPosition.X, cameraPosition.Y, cameraPosition.Z);
         }
 

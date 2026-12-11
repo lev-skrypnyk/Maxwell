@@ -292,12 +292,14 @@ public class Game1 : Game
 
         entries_hierarchy.Update();
 
-        camera.Update(mouseState, mouseState.X, mouseState.Y);
+        camera.Update(mouseState, mouseState.X, mouseState.Y, radius);
         //FOV = camera.Zoom(FOV);
+
         cameraPosition = camera.Zoom(cameraPosition);
         cameraPosition = camera.Orbiting(cameraPosition);
+        radius = Vector3.Distance(cameraTarget, cameraPosition);
 
-        //if(mouseState.LeftButton == ButtonState.Pressed)
+        //if(mouseState.Le ,ftButton == ButtonState.Pressed)
             
 
         is_wireframe_enabled = keyboardState.IsKeyDown(Keys.Tab);

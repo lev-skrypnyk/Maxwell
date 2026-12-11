@@ -52,7 +52,7 @@ public class RayCast
         direction.Normalize();
         
         pickRay = new Ray(nearPoint, direction);
-
+        
         //float? distance = pickRay.Intersects()
         //if (distance.HasValue)
         {
