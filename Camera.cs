@@ -23,9 +23,12 @@ public class Camera
     private int deltaX;
     private int deltaY;
     private float mouseSensitivity = 0.35f;
-    private float radius = 6.0f;
+    public float radius = 4.0f;
     int mouse_scroll_delta;
-    //radius = Vector3.Distance(cameraTarget, cameraPosition);
+
+    //private float newCameraX = 0.0f;
+    //private float newCameraY = 0.0f;
+    //private float newCameraZ = 0.0f;
 
     private float theta = 0;
     private float phi = 0;
@@ -42,8 +45,16 @@ public class Camera
         this.mouseY = mouseY;
     }
 
-    public Vector3 Orbiting(Vector3 cameraPosition)
+    public Vector3 Orbiting(Vector3 cameraPosition, Vector3 cameraTarget)
     {
+        mouse_scroll_delta = mouseState.ScrollWheelValue - previousMouseState.ScrollWheelValue;
+        radius = Vector3.Distance(cameraTarget, cameraPosition);
+
+        if(mouse_scroll_delta < 0)
+            radius *= 1.1f;
+        
+        if(mouse_scroll_delta > 0)
+            radius /= 1.1f;
 
         if(mouseState.MiddleButton == ButtonState.Pressed)
         {
@@ -62,43 +73,18 @@ public class Camera
 
             }
 
-            cameraPosition.X = (float)(radius * Math.Cos(phi * (Math.PI / 180)) * Math.Sin(theta * (Math.PI / 180)));
-            cameraPosition.Y = (float)(radius * Math.Sin(phi * (Math.PI / 180)));
-            cameraPosition.Z = (float)(radius * Math.Cos(phi * (Math.PI / 180)) * Math.Cos(theta * (Math.PI / 180)));
-
             PreviousMouseX = mouseX;
             PreviousMouseY = mouseY;
         }
+
+        cameraPosition.X = cameraTarget.X + (float)(radius * Math.Cos(phi * (Math.PI / 180)) * Math.Sin(theta * (Math.PI / 180)));
+        cameraPosition.Y = cameraTarget.Y +(float)(radius * Math.Sin(phi * (Math.PI / 180)));
+        cameraPosition.Z = cameraTarget.Z + (float)(radius * Math.Cos(phi * (Math.PI / 180)) * Math.Cos(theta * (Math.PI / 180)));
 
         previousMouseState = mouseState;
         previousMiddleButtonState = mouseState.MiddleButton;
 
         return new Vector3(cameraPosition.X, cameraPosition.Y, cameraPosition.Z);
-    }
-
-    public Vector3 Zoom(Vector3 cameraPosition)
-    {
-        mouse_scroll_delta = mouseState.ScrollWheelValue - previousMouseState.ScrollWheelValue;
-
-        if(mouse_scroll_delta < 0)
-        {
-            //FOV += 5f; 
-            cameraPosition.X += 0.5f;
-            cameraPosition.Y += 0.5f;
-            cameraPosition.Z += 0.5f;
-            return new Vector3(cameraPosition.X, cameraPosition.Y, cameraPosition.Z);
-        }
-        else if(mouse_scroll_delta > 0)
-        {
-            cameraPosition.X -= 0.5f;
-            cameraPosition.Y -= 0.5f;
-            cameraPosition.Z -= 0.5f;
-            return new Vector3(cameraPosition.X, cameraPosition.Y, cameraPosition.Z);
-        }
-
-        previousMouseState = mouseState;
-        
-        return cameraPosition;
     }
     
 }

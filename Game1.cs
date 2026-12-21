@@ -294,10 +294,12 @@ public class Game1 : Game
 
         camera.Update(mouseState, mouseState.X, mouseState.Y);
         //FOV = camera.Zoom(FOV);
-        cameraPosition = camera.Zoom(cameraPosition);
-        cameraPosition = camera.Orbiting(cameraPosition);
-
+        cameraPosition = camera.Orbiting(cameraPosition, cameraTarget);
+        
         //if(mouseState.LeftButton == ButtonState.Pressed)
+
+        if(Keyboard.GetState().IsKeyDown(Keys.Escape))
+            cameraTarget.Z += 0.5f;
             
 
         is_wireframe_enabled = keyboardState.IsKeyDown(Keys.Tab);
@@ -397,6 +399,7 @@ public class Game1 : Game
         _spriteBatch.DrawString(ui_font, $"MMB held: {MMBstatus}", new Vector2(10, 90), Color.White);
         _spriteBatch.DrawString(ui_font, $"phi value: {phi}", new Vector2(10, 110), Color.White);
         */
+        _spriteBatch.DrawString(ui_font, $"radius: {camera.radius}", new Vector2(10, 110), Color.White);
 
         _spriteBatch.End();
 
