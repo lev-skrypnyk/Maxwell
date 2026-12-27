@@ -297,9 +297,6 @@ public class Game1 : Game
         cameraPosition = camera.Orbiting(cameraPosition, cameraTarget);
         
         //if(mouseState.LeftButton == ButtonState.Pressed)
-
-        if(Keyboard.GetState().IsKeyDown(Keys.Escape))
-            cameraTarget.Z += 0.5f;
             
 
         is_wireframe_enabled = keyboardState.IsKeyDown(Keys.Tab);
@@ -392,14 +389,10 @@ public class Game1 : Game
         _spriteBatch.DrawString(ui_font, $"Y", new Vector2(panel_properties_hierarchy.local_position.X - 35.0f, 40.0f), yAxisColor);
         _spriteBatch.DrawString(ui_font, $"Z", new Vector2(panel_properties_hierarchy.local_position.X - 20.0f, 40.0f), zAxisColor);
         
-        _spriteBatch.DrawString(ui_font, $"Camera Position ({Math.Round(cameraPosition.X, 2)}, {Math.Round(cameraPosition.Y, 2)}, {Math.Round(cameraPosition.Z, 2)})", new Vector2(10, 30), Color.White);
         /*
-        _spriteBatch.DrawString(ui_font, $"Cursor Position ({mouseX}, {mouseY})", new Vector2(10, 50), Color.White);
-        _spriteBatch.DrawString(ui_font, $"Delta (X:{deltaX}, Y:{deltaY})", new Vector2(10, 70), Color.White);
-        _spriteBatch.DrawString(ui_font, $"MMB held: {MMBstatus}", new Vector2(10, 90), Color.White);
-        _spriteBatch.DrawString(ui_font, $"phi value: {phi}", new Vector2(10, 110), Color.White);
-        */
+        _spriteBatch.DrawString(ui_font, $"Camera Position ({Math.Round(cameraPosition.X, 2)}, {Math.Round(cameraPosition.Y, 2)}, {Math.Round(cameraPosition.Z, 2)})", new Vector2(10, 30), Color.White);
         _spriteBatch.DrawString(ui_font, $"radius: {camera.radius}", new Vector2(10, 110), Color.White);
+        */
 
         _spriteBatch.End();
 
