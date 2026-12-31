@@ -12,23 +12,33 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Maxwell;
 
+/*
+INVARIANTS:
+    h.pair.pair = h
+    h.next.prev = h
+    h.prev.next = h
+    h.next.face = h.face
+    h.tip == h.next.prev.tip
+    and, a;; half edges belonging to a face must form a closed cycle.
+*/
+
 public class HVertex
 {
-    Vector3 position;
-    HEdge h; //random half edge coming out
+    public Vector3 Position {get; set;}
+    public HEdge OutgoingEdge {get; set;} // AKA h
 }
 
 public class HEdge
 {
     // going counter-clockwise
-    HEdge pair;
-    HEdge next;
-    HEdge prev;
-    HVertex tip; 
-    HFace face;
+    public HEdge Pair {get; set;}
+    public HEdge Next {get; set;}
+    public HEdge Prev {get; set;}
+    public HVertex Tip {get; set;} // AKA destination vertex 
+    public HFace Face {get; set;}
 }
 
 public class HFace
 {
-    HEdge h;
+    public HEdge OutgoingEdge {get; set;}
 }
